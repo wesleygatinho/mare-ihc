@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  background-color: #f8f9fa;
+  color: #0a2540;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .btn-primario {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-azul-oceano px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-azul-profundo focus:outline-none focus:ring-2 focus:ring-turquesa focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secundario {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-azul-oceano/40 bg-transparent px-5 py-2.5 text-sm font-semibold text-azul-oceano transition-colors hover:bg-verde-agua/30 focus:outline-none focus:ring-2 focus:ring-turquesa focus:ring-offset-2;
+  }
+  .card {
+    @apply rounded-xl border border-azul-profundo/5 bg-white shadow-card;
+  }
+  .input-base {
+    @apply w-full rounded-xl border border-azul-profundo/10 bg-white px-4 py-2.5 text-sm text-azul-profundo placeholder:text-cinza-texto/60 focus:border-azul-oceano focus:outline-none focus:ring-2 focus:ring-turquesa/30;
+  }
+}
+
+/* Scrollbar leve */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfd8e0;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b7c2cc;
+}
