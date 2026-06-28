@@ -43,13 +43,6 @@ npm run preview    # serve o build localmente
 | `/certificados` | Certificados e relatórios de impacto |
 | `/conta` | Conta da empresa |
 
-## Deploy na Vercel
-
-1. Suba o código para um repositório no GitHub.
-2. Importe o repositório na [Vercel](https://vercel.com) — o framework Vite é detectado automaticamente.
-3. Build command: `npm run build` · Output directory: `dist`.
-4. O arquivo `vercel.json` já configura o rewrite de SPA para o React Router.
-
 ## Estrutura
 
 ```
