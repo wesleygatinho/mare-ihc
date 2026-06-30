@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { MapPin, ArrowRight, Waves } from 'lucide-react'
 import Badge from './Badge'
@@ -5,22 +6,35 @@ import { formatarBRL } from '../utils/formato'
 
 export default function ProjetoCard({ projeto, delay = 0 }) {
   const progresso = Math.min(100, Math.round((projeto.removidoKg / projeto.metaKg) * 100))
+  const [imgOk, setImgOk] = useState(Boolean(projeto.imagem))
 
   return (
     <article
-      className="card group flex animate-fade-up flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover"
+      className="card group flex animate-fade-up flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover"
       style={{ animationDelay: `${delay}ms` }}
     >
-      {/* Imagem / placeholder de cor */}
+      {/* Imagem real com fallback de gradiente. */}
       <div
-        className="relative flex h-40 items-center justify-center overflow-hidden"
+        className="relative flex h-44 items-center justify-center overflow-hidden"
         style={{ background: `linear-gradient(135deg, ${projeto.cor}, #0a2540)` }}
       >
-        <Waves
-          size={120}
-          className="text-white/15 transition-transform duration-500 group-hover:scale-110"
-          strokeWidth={1.2}
-        />
+        {imgOk ? (
+          <img
+            src={projeto.imagem}
+            alt={`Projeto ${projeto.nome} em ${projeto.local}`}
+            loading="lazy"
+            onError={() => setImgOk(false)}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <Waves
+            size={120}
+            className="text-white/15 transition-transform duration-500 group-hover:scale-110"
+            strokeWidth={1.2}
+          />
+        )}
+        {/* Véu para legibilidade do selo. */}
+        <div className="absolute inset-0 bg-gradient-to-t from-azul-profundo/45 via-transparent to-transparent" />
         <div className="absolute left-3 top-3">
           <Badge verificado={projeto.verificado} />
         </div>
@@ -36,7 +50,7 @@ export default function ProjetoCard({ projeto, delay = 0 }) {
         <div className="mt-4">
           <div className="h-2 w-full overflow-hidden rounded-full bg-verde-agua/40">
             <div
-              className="h-full rounded-full bg-turquesa transition-all"
+              className="h-full rounded-full bg-gradiente-oceano transition-all"
               style={{ width: `${progresso}%` }}
             />
           </div>
@@ -51,7 +65,7 @@ export default function ProjetoCard({ projeto, delay = 0 }) {
             </p>
           </div>
           <Link
-            to={`/projeto/${projeto.id}`}
+            to={`/app/projeto/${projeto.id}`}
             className="inline-flex items-center gap-1 rounded-xl bg-azul-oceano px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-azul-profundo"
           >
             Ver projeto <ArrowRight size={15} />

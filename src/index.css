@@ -32,6 +32,56 @@ body {
   .input-base {
     @apply w-full rounded-xl border border-azul-profundo/10 bg-white px-4 py-2.5 text-sm text-azul-profundo placeholder:text-cinza-texto/60 focus:border-azul-oceano focus:outline-none focus:ring-2 focus:ring-turquesa/30;
   }
+  /* Vidro fosco para navbar/cards sobre o oceano. */
+  .glass {
+    @apply border border-white/40 bg-white/70 backdrop-blur-md;
+  }
+  .glass-escuro {
+    @apply border border-white/10 bg-white/5 backdrop-blur-md;
+  }
+  /* Texto com gradiente oceânico para destaques de headline. */
+  .texto-gradiente {
+    @apply bg-gradiente-oceano bg-clip-text text-transparent;
+  }
+}
+
+/* Foco visível consistente para acessibilidade. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #00b4d8;
+  outline-offset: 2px;
+}
+
+/* Respeita usuários que preferem menos movimento. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Impressão: mostra apenas a área do certificado (gera PDF no cliente). */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .area-impressao,
+  .area-impressao * {
+    visibility: visible;
+  }
+  .area-impressao {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    box-shadow: none !important;
+  }
+  .nao-imprimir {
+    display: none !important;
+  }
 }
 
 /* Scrollbar leve */

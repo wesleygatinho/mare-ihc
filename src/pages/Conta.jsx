@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Building2, Pencil, Check, X, Target, Receipt } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
+import { useToast } from '../context/ToastContext'
 import { formatarBRL, formatarData, formatarNumero } from '../utils/formato'
 
 export default function Conta() {
   const { empresa, atualizarEmpresa, compras, totalInvestido, totalRemovidoKg, percentualMeta } =
     useStore()
+  const { toast } = useToast()
   const [editando, setEditando] = useState(false)
   const [form, setForm] = useState(empresa)
 
@@ -20,6 +22,7 @@ export default function Conta() {
       metaAnualKg: Number(form.metaAnualKg) || empresa.metaAnualKg,
     })
     setEditando(false)
+    toast('Dados da empresa atualizados.', 'sucesso')
   }
 
   return (

@@ -8,15 +8,20 @@ import {
   ArrowRight,
   Recycle,
   Trash2,
+  Eye,
 } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
+import { useToast } from '../context/ToastContext'
+import CertificadoModal from '../components/CertificadoModal'
 import { garrafasEquivalentes } from '../data/kpis'
 import { formatarBRL, formatarData, formatarNumero } from '../utils/formato'
 
 export default function Certificados() {
   const location = useLocation()
   const { compras, empresa, totalRemovidoKg, totalInvestido, removerCompra } = useStore()
+  const { toast } = useToast()
   const [sucesso, setSucesso] = useState(location.state?.sucesso ?? null)
+  const [certAberto, setCertAberto] = useState(null)
 
   useEffect(() => {
     if (sucesso) {
@@ -38,6 +43,7 @@ export default function Certificados() {
     a.click()
     document.body.removeChild(a)
     URL.revokeObjectURL(url)
+    toast('Relatório em texto baixado.', 'info')
   }
 
   return (
@@ -97,7 +103,7 @@ export default function Certificados() {
           <p className="mt-1 text-sm text-cinza-texto">
             Apoie um projeto no marketplace para gerar seu primeiro certificado.
           </p>
-          <Link to="/marketplace" className="btn-primario mt-4">
+          <Link to="/app/marketplace" className="btn-primario mt-4">
             Explorar projetos <ArrowRight size={16} />
           </Link>
         </div>
@@ -131,12 +137,20 @@ export default function Certificados() {
                   </p>
                   <p className="text-sm text-cinza-texto">{formatarBRL(cert.valor)}</p>
                 </div>
-                <button
-                  onClick={() => baixarRelatorio(cert)}
-                  className="btn-secundario whitespace-nowrap"
-                >
-                  <Download size={16} /> Baixar relatório
-                </button>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    onClick={() => setCertAberto(cert)}
+                    className="btn-primario whitespace-nowrap"
+                  >
+                    <Eye size={16} /> Ver certificado
+                  </button>
+                  <button
+                    onClick={() => baixarRelatorio(cert)}
+                    className="btn-secundario whitespace-nowrap"
+                  >
+                    <Download size={16} /> .txt
+                  </button>
+                </div>
               </div>
             </div>
           ))}
@@ -146,6 +160,13 @@ export default function Certificados() {
           </p>
         </div>
       )}
+
+      <CertificadoModal
+        cert={certAberto}
+        empresa={empresa}
+        aberto={Boolean(certAberto)}
+        onFechar={() => setCertAberto(null)}
+      />
     </div>
   )
 }

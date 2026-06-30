@@ -4,10 +4,10 @@ import { LayoutDashboard, Store, Award, Building2, Waves, Menu, X, LogOut } from
 import { useStore } from '../context/StoreContext'
 
 const links = [
-  { to: '/dashboard', rotulo: 'Dashboard', icon: LayoutDashboard },
-  { to: '/marketplace', rotulo: 'Marketplace', icon: Store },
-  { to: '/certificados', rotulo: 'Certificados', icon: Award },
-  { to: '/conta', rotulo: 'Conta', icon: Building2 },
+  { to: '/app/dashboard', rotulo: 'Dashboard', icon: LayoutDashboard },
+  { to: '/app/marketplace', rotulo: 'Marketplace', icon: Store },
+  { to: '/app/certificados', rotulo: 'Certificados', icon: Award },
+  { to: '/app/conta', rotulo: 'Conta', icon: Building2 },
 ]
 
 export default function Header() {
@@ -26,7 +26,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 border-b border-azul-profundo/5 bg-white/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Marca */}
-        <Link to="/dashboard" className="flex items-center gap-2">
+        <Link to="/app/dashboard" className="flex items-center gap-2">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-azul-oceano text-white">
             <Waves size={20} strokeWidth={2.2} />
           </span>
@@ -55,7 +55,7 @@ export default function Header() {
         {/* Avatar + sair (desktop) */}
         <div className="hidden items-center gap-3 md:flex">
           <button
-            onClick={() => navigate('/')}
+            onClick={() => navigate('/app/login')}
             className="flex items-center gap-1 text-sm font-medium text-cinza-texto transition-colors hover:text-azul-profundo"
             title="Sair"
           >
@@ -104,7 +104,7 @@ export default function Header() {
           <button
             onClick={() => {
               setAberto(false)
-              navigate('/')
+              navigate('/app/login')
             }}
             className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold text-cinza-texto"
           >

@@ -14,7 +14,8 @@ export const projetos = [
     metaKg: 50000,
     removidoKg: 32400,
     cor: '#0077be',
-    imagem: '',
+    imagem:
+      'https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=800&q=80&auto=format&fit=crop',
   },
   {
     id: 'p2',
@@ -28,7 +29,8 @@ export const projetos = [
     metaKg: 80000,
     removidoKg: 41200,
     cor: '#00b4d8',
-    imagem: '',
+    imagem:
+      'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&q=80&auto=format&fit=crop',
   },
   {
     id: 'p3',
@@ -42,7 +44,8 @@ export const projetos = [
     metaKg: 30000,
     removidoKg: 9800,
     cor: '#2a9d8f',
-    imagem: '',
+    imagem:
+      'https://images.unsplash.com/photo-1518467166778-b88f373ffec7?w=800&q=80&auto=format&fit=crop',
   },
   {
     id: 'p4',
@@ -56,7 +59,8 @@ export const projetos = [
     metaKg: 60000,
     removidoKg: 15300,
     cor: '#0a2540',
-    imagem: '',
+    imagem:
+      'https://images.unsplash.com/photo-1437622368342-7a3d73a34c8f?w=800&q=80&auto=format&fit=crop',
   },
   {
     id: 'p5',
@@ -70,7 +74,8 @@ export const projetos = [
     metaKg: 120000,
     removidoKg: 87600,
     cor: '#00b4d8',
-    imagem: '',
+    imagem:
+      'https://images.unsplash.com/photo-1468413253725-0d5181091126?w=800&q=80&auto=format&fit=crop',
   },
   {
     id: 'p6',
@@ -84,7 +89,8 @@ export const projetos = [
     metaKg: 100000,
     removidoKg: 54100,
     cor: '#0077be',
-    imagem: '',
+    imagem:
+      'https://images.unsplash.com/photo-1583213419-9637e9486b86?w=800&q=80&auto=format&fit=crop',
   },
 ]
 

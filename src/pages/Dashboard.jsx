@@ -12,6 +12,7 @@ import {
 import { Trash2, ShoppingBag, FolderHeart, Target, ArrowRight, Waves, Info } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 import KpiCard from '../components/KpiCard'
+import ProgressRing from '../components/ProgressRing'
 import { removidoPorMesBase, contextoOceano } from '../data/kpis'
 import { getProjeto } from '../data/projetos'
 import { formatarBRL, formatarData, formatarNumero } from '../utils/formato'
@@ -53,7 +54,7 @@ export default function Dashboard() {
         <KpiCard
           icon={Trash2}
           rotulo="Plástico removido"
-          valor={formatarNumero(totalRemovidoKg)}
+          numero={totalRemovidoKg}
           sufixo="kg"
           cor="#0077be"
           delay={0}
@@ -61,7 +62,7 @@ export default function Dashboard() {
         <KpiCard
           icon={ShoppingBag}
           rotulo="Créditos comprados"
-          valor={formatarNumero(totalCreditos)}
+          numero={totalCreditos}
           sufixo="créditos"
           cor="#00b4d8"
           delay={60}
@@ -69,14 +70,15 @@ export default function Dashboard() {
         <KpiCard
           icon={FolderHeart}
           rotulo="Projetos apoiados"
-          valor={formatarNumero(projetosApoiados)}
+          numero={projetosApoiados}
           cor="#2a9d8f"
           delay={120}
         />
         <KpiCard
           icon={Target}
           rotulo="Meta anual"
-          valor={`${Math.round(percentualMeta)}%`}
+          numero={Math.round(percentualMeta)}
+          sufixoNum="%"
           sufixo="atingido"
           cor="#0a2540"
           delay={180}
@@ -119,11 +121,32 @@ export default function Dashboard() {
           </div>
         </div>
 
-        {/* Painel lateral: compras recentes */}
+        {/* Painel lateral: meta + compras recentes */}
+        <div className="flex flex-col gap-6">
+        {/* Anel de progresso da meta anual */}
+        <div className="card animate-fade-up flex items-center gap-5 p-5" style={{ animationDelay: '150ms' }}>
+          <ProgressRing valor={percentualMeta} tamanho={112} espessura={11}>
+            <span className="text-2xl font-bold text-azul-profundo">
+              {Math.round(percentualMeta)}%
+            </span>
+            <span className="text-[10px] uppercase tracking-wide text-cinza-texto">da meta</span>
+          </ProgressRing>
+          <div>
+            <h2 className="text-base font-bold text-azul-profundo">Meta anual</h2>
+            <p className="mt-1 text-sm text-cinza-texto">
+              {formatarNumero(totalRemovidoKg)} de {formatarNumero(empresa.metaAnualKg)} kg
+            </p>
+            <p className="mt-2 text-xs text-cinza-texto">
+              Faltam {formatarNumero(Math.max(0, empresa.metaAnualKg - totalRemovidoKg))} kg para
+              concluir o ano.
+            </p>
+          </div>
+        </div>
+
         <div className="card animate-fade-up p-5" style={{ animationDelay: '180ms' }}>
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-lg font-bold text-azul-profundo">Compras recentes</h2>
-            <Link to="/certificados" className="text-sm font-semibold text-azul-oceano hover:underline">
+            <Link to="/app/certificados" className="text-sm font-semibold text-azul-oceano hover:underline">
               Ver todas
             </Link>
           </div>
@@ -137,7 +160,7 @@ export default function Dashboard() {
               <p className="mt-1 text-xs text-cinza-texto">
                 Apoie um projeto no marketplace para começar.
               </p>
-              <Link to="/marketplace" className="btn-primario mt-4 text-sm">
+              <Link to="/app/marketplace" className="btn-primario mt-4 text-sm">
                 Ir ao marketplace <ArrowRight size={15} />
               </Link>
             </div>
@@ -170,6 +193,7 @@ export default function Dashboard() {
               })}
             </ul>
           )}
+        </div>
         </div>
       </div>
 

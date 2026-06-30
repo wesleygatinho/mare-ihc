@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { Waves, Mail, Lock, Building2, ArrowRight, Droplets } from 'lucide-react'
+import { useNavigate, Link } from 'react-router-dom'
+import { Waves, Mail, Lock, Building2, ArrowRight, Droplets, ArrowLeft } from 'lucide-react'
 import Wave from '../components/Wave'
 import { contextoOceano } from '../data/kpis'
 
@@ -10,7 +10,7 @@ export default function Login() {
 
   const enviar = (e) => {
     e.preventDefault()
-    navigate('/dashboard')
+    navigate('/app/dashboard')
   }
 
   return (
@@ -28,12 +28,12 @@ export default function Login() {
         </div>
 
         <div className="relative">
-          <div className="flex items-center gap-2">
+          <Link to="/" className="inline-flex items-center gap-2">
             <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-azul-oceano">
               <Waves size={24} strokeWidth={2.2} />
             </span>
             <span className="text-2xl font-bold tracking-tight">Maré</span>
-          </div>
+          </Link>
         </div>
 
         <div className="relative max-w-md animate-fade-up">
@@ -69,6 +69,12 @@ export default function Login() {
       {/* Formulário */}
       <div className="flex flex-1 items-center justify-center px-6 py-12 lg:px-14">
         <div className="w-full max-w-md animate-fade-up">
+          <Link
+            to="/"
+            className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-cinza-texto transition-colors hover:text-azul-oceano"
+          >
+            <ArrowLeft size={16} /> Voltar para a página inicial
+          </Link>
           <h2 className="text-2xl font-bold text-azul-profundo">
             {aba === 'entrar' ? 'Bem-vindo de volta' : 'Cadastre sua empresa'}
           </h2>
